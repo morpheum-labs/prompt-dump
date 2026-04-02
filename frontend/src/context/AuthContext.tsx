@@ -15,6 +15,8 @@ interface AuthContextValue {
   user: UserSession | null;
   loginOpen: boolean;
   setLoginOpen: (v: boolean) => void;
+  walletOpen: boolean;
+  setWalletOpen: (v: boolean) => void;
   login: (email: string, username: string) => Promise<void>;
   logout: () => void;
 }
@@ -35,6 +37,7 @@ function readStoredUser(): UserSession | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserSession | null>(() => readStoredUser());
   const [loginOpen, setLoginOpen] = useState(false);
+  const [walletOpen, setWalletOpen] = useState(false);
 
   const login = useCallback(async (email: string, username: string) => {
     const r = await loginOrRegister(email, username);
@@ -55,8 +58,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loginOpen, setLoginOpen, login, logout }),
-    [user, loginOpen, login, logout],
+    () => ({
+      user,
+      loginOpen,
+      setLoginOpen,
+      walletOpen,
+      setWalletOpen,
+      login,
+      logout,
+    }),
+    [user, loginOpen, walletOpen, login, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

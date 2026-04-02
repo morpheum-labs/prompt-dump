@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchLiveNews } from '../../services/mockApi';
 import type { LiveStory } from '../../domain/types';
+import { LiveAnchorMedia } from '../live/LiveAnchorMedia';
+import defaultAnchorPoster from '../../../media/e86ea11a-60b9-4352-9245-7ba8f8b43276.jpg';
 
 type Filter = 'all' | 'critical' | 'alert' | 'liquidation' | 'sec';
 
@@ -24,7 +26,6 @@ export function LiveNewsPanel({ refreshKey }: { refreshKey: number }) {
     sec_actions_24h: '—',
   });
   const [breaking, setBreaking] = useState<string[]>([]);
-  const [muted, setMuted] = useState(true);
 
   const load = useCallback(() => {
     fetchLiveNews().then((d) => {
@@ -62,37 +63,12 @@ export function LiveNewsPanel({ refreshKey }: { refreshKey: number }) {
       </div>
       <div className="ln-split">
         <div className="ln-video-col">
-          <div className="ln-video-wrap">
-            <video
-              id="lnVideo"
-              playsInline
-              autoPlay
-              muted={muted}
-              loop
-              src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-            />
-            <div className="ln-video-live-badge">
-              <span className="dot" /> ON AIR
-            </div>
-            <button
-              type="button"
-              id="lnMuteBtn"
-              className="ln-mute-btn"
-              title="Toggle Sound"
-              onClick={() => setMuted((m) => !m)}
-            >
-              {muted ? '🔇' : '🔊'}
-            </button>
-            <div className="ln-video-progress" id="lnVideoProgress" style={{ width: '35%' }} />
-            <div className="ln-video-overlay">
-              <div className="ln-video-anchor-name" id="lnVideoAnchorName">
-                P&amp;D LIVE ANCHOR
-              </div>
-              <div className="ln-video-clip-info" id="lnVideoClipInfo">
-                Newsroom Command · Live Broadcast
-              </div>
-            </div>
-          </div>
+          <LiveAnchorMedia
+            posterSrc={defaultAnchorPoster}
+            anchorName="P&D LIVE ANCHOR"
+            clipInfo="Newsroom Command · Live Broadcast"
+            progressPct={35}
+          />
           <div className="ln-video-meta">
             <div className="ln-video-studio-info">
               🎬 P&amp;D LIVE STUDIO

@@ -25,9 +25,20 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);marg
 .tab.t-my{color:var(--gold);border:1px solid var(--gold);border-radius:16px;padding:6px 16px;margin:4px 0;font-size:12px;}
 .tab.t-my.active{background:var(--gold);color:#000;}
 
-/* Content */
-.content{flex:1;min-height:0;overflow:hidden;padding-bottom:32px;}
-.panel{display:none;height:100%;overflow-y:auto;}.panel.active{display:flex;flex-direction:column;}
+/* Content — stacked panels (visibility, not display:none) so fast tab switches don’t collapse layout */
+.content{position:relative;flex:1;min-height:0;overflow:hidden;padding-bottom:32px;}
+.panel{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow-y:auto;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.panel.active{visibility:visible;pointer-events:auto;z-index:1;}
 
 /* ===== TRADING ARENA ===== */
 .arena{display:flex;flex-direction:column;height:100%;}
@@ -40,7 +51,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);marg
 @keyframes arrowPulse{0%,100%{color:var(--gold)}50%{color:#fff;text-shadow:0 0 8px var(--gold)}}
 
 /* ===== 🔴 P&D LIVE NEWS ===== */
-.live-news{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#050510;}
+.live-news{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;background:#050510;}
 
 /* ── Anchor Video + News 2-split ── */
 .ln-split{display:flex;flex:1;overflow:hidden;min-height:0;}
@@ -48,6 +59,8 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);marg
 .ln-video-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000;}
 .ln-video-wrap video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.8s ease;}
 .ln-video-wrap video.fade-out{opacity:0;}
+.ln-video-wrap img,.ln-video-wrap .ln-anchor-media-el{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.8s ease;}
+.ln-video-wrap img.fade-out,.ln-video-wrap .ln-anchor-media-el.fade-out{opacity:0;}
 .ln-video-overlay{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,0.85));pointer-events:none;}
 .ln-video-anchor-name{font-size:12px;font-weight:800;color:#ff5252;letter-spacing:1px;text-transform:uppercase;}
 .ln-video-clip-info{font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;font-family:'JetBrains Mono',monospace;}
@@ -249,13 +262,13 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);marg
 .comment-item{border-left:3px solid var(--border);padding:10px 16px;margin:10px 0;background:var(--surface);border-radius:0 8px 8px 0;}
 .login-dropdown{display:none;position:fixed;top:54px;right:16px;z-index:1000;animation:slideDown .2s ease;}
 .login-dropdown.active{display:block;}
-.login-dd-inner{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;width:340px;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.login-dd-inner{background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;width:340px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
 .login-dd-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
 .login-dd-header h3{margin:0;font-size:16px;font-weight:700;}
 .login-dd-close{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px;}
 .login-dd-close:hover{color:var(--text);}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-.login-dd-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;}
+.login-dd-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;background:rgba(0,0,0,.4);border:none;padding:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;}
 .login-dd-backdrop.active{display:block;}
 .btn-signin{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:6px 14px;border-radius:16px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
 .btn-signin:hover{transform:scale(1.05);box-shadow:0 0 12px rgba(108,92,231,.4);}
