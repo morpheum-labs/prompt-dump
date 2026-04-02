@@ -30,8 +30,8 @@ if [ ! -d "dist" ]; then
 fi
 
 cp -r vercel.json dist/vercel.json
-# Get destination directory (default to webdisto directory if not specified)
-DEST_DIR="${1:-/Users/hesdx/Documents/morpheumlabs/webdisto}"
+# Get destination directory (default to directory if not specified)
+DEST_DIR="${1:-/Users/hesdx/Documents/dump/deploy-breakingnews}"
 
 # Create destination directory if it doesn't exist
 mkdir -p "$DEST_DIR"
@@ -55,7 +55,7 @@ cd "$DEST_DIR"
 if [ ! -d ".git" ]; then
     echo "Warning: $DEST_DIR is not a git repository. Initializing..."
     git init
-    git remote add origin https://github.com/morpheum-labs/webdisto.git 2>/dev/null || true
+    git remote add origin https://github.com/dump/deploy-breakingnews.git 2>/dev/null || true
 fi
 
 # Configure git user (if not already configured)
