@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+aiosqlite
+groq
+python-dotenv
+apscheduler
+huggingface_hub
+numpy
+requests
+beautifulsoup4
+yfinance
