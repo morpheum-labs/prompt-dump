@@ -1,0 +1,72 @@
+A **quantitative trading company** (often called a **quant trading firm**, **quant hedge fund**, or **proprietary trading firm**) is a highly specialized financial entity that relies on mathematical models, statistical analysis, algorithms, and massive datasets to make trading decisions. Unlike traditional discretionary hedge funds (where humans pick stocks based on fundamentals or intuition), quant firms automate most or all of the process to exploit market inefficiencies, provide liquidity (e.g., market making), or manage risk systematically.
+
+These firms are typically small-to-medium in headcount (dozens to a few hundred people) but manage billions in assets or capital. They operate in a tech-heavy, data-driven environment with powerful computing infrastructure, low-latency networks, and access to vast market data feeds. Offices are often modern and functional, with open trading floors or pods for collaboration, though much work happens on high-end workstations or servers. Culture tends to be meritocratic, intellectually rigorous, and performance-oriented, with compensation heavily tied to profits (PnL).
+
+Firms range from high-frequency trading (HFT) shops (e.g., focusing on microseconds) to medium/low-frequency systematic funds. Examples include Jane Street, Citadel, Two Sigma, D.E. Shaw, Optiver, HRT, Jump Trading, and Virtu. They trade equities, futures, options, FX, commodities, or fixed income across global markets.
+
+### Key Roles and Their Daily Tasks
+
+Quant firms organize around three main pillars: **research/strategy development**, **development/infrastructure**, and **trading/execution/operations**. Roles often overlap, especially in smaller firms, and people frequently have strong programming skills (Python, C++, etc.), math/stats backgrounds (PhDs in math, physics, CS, or finance common), and market knowledge.
+
+1. **Quantitative Researcher (QR) / Quant Analyst / Alpha Researcher**  
+   - **Focus**: Discovering and validating new trading signals, strategies, or improvements ("alpha").  
+   - **Daily tasks**:  
+     - Analyze large datasets (prices, order flow, news, alternative data like satellite imagery or credit card transactions).  
+     - Backtest ideas using historical data, check for statistical robustness, and avoid overfitting or data snooping biases.  
+     - Research academic papers, brainstorm signals (e.g., momentum, mean reversion, machine learning-based), and refine models.  
+     - Collaborate with traders/developers to deploy strategies live and monitor performance (PnL attribution, risk metrics).  
+     - Present ideas in team meetings; iterate based on real-market feedback.  
+   - This is often the most "research-oriented" role—creative but rigorous, with a mix of theory and experimentation.
+
+2. **Quantitative Trader (QT) / Quant Trader**  
+   - **Focus**: Executing strategies in live markets, optimizing trades, and sometimes owning or managing parts of the trading book/PnL.  
+   - **Daily tasks**:  
+     - Monitor live positions, markets, and strategy performance in real time.  
+     - Send/adjust orders via automated systems or order management software (OMS); tweak parameters for current conditions (e.g., volatility spikes).  
+     - Minimize transaction costs, slippage, and market impact.  
+     - Investigate why a strategy is performing well/poorly that day.  
+     - In some firms, combine research with execution (especially "traders who code").  
+   - High-pressure during market hours; more hands-on than pure researchers. In HFT, it's extremely fast-paced with emphasis on speed and reliability.
+
+3. **Quant Developer (QD) / Quantitative Software Engineer / Strat Developer**  
+   - **Focus**: Building and maintaining the technology that powers everything—data pipelines, backtesting engines, execution systems, and infrastructure.  
+   - **Daily tasks**:  
+     - Code and optimize low-latency trading systems, data ingestion tools, or simulation frameworks.  
+     - Integrate new models from researchers into production.  
+     - Debug issues, improve performance (e.g., faster backtests or lower latency).  
+     - Work on tools for visualization, risk analysis, or monitoring.  
+     - Collaborate closely with researchers and traders (some quants are "full-stack").  
+   - This role bridges finance and software engineering; strong in C++, Python, Linux, networking, and sometimes GPU/ML frameworks.
+
+4. **Portfolio Manager (PM) / Head of Strategy**  
+   - **Focus**: Overseeing allocation of capital across strategies, overall risk management, and optimization.  
+   - **Daily tasks**: Higher-level—review aggregated performance, adjust risk limits, allocate budgets, and decide on scaling or killing strategies. Often more senior/experienced quants or researchers who have proven track records.
+
+5. **Support Roles** (Operations, Risk, Compliance, etc.)  
+   - **Risk Quants/Analysts**: Model and monitor portfolio risk, VaR, stress tests, correlations.  
+   - **Trade Operations / Trade Ops**: Handle settlements, reconciliations, data quality, and daily support for the desk.  
+   - **DevOps / Infrastructure**: Manage servers, networks, data centers (critical for HFT).  
+   - **Compliance / Legal**: Ensure regulatory adherence (e.g., market manipulation rules).  
+   - **Data Scientists / ML Quants**: Specialized in advanced techniques like deep learning for signal generation.
+
+Teams are often small and collaborative ("pods" in some multi-strategy firms), with researchers, developers, and traders working closely. Front office (research/trading) is closest to revenue generation; middle/back office handles risk, ops, and validation.
+
+### Organizational Structure: Long-Term vs. Short-Term Formation?
+
+Quant firms do **not** have a rigid "long-term vs. short-term" organizational divide like some traditional banks. Instead, structure aligns with **trading time horizons** (which influence strategy types, tech needs, and team focus):
+
+- **High-Frequency / Short-Term Strategies** (milliseconds to days):  
+  Emphasis on ultra-low latency infrastructure, market microstructure, execution speed, and high-volume trading (e.g., market making, statistical arbitrage). Teams are often more siloed by asset class or strategy. Daily tasks lean toward real-time monitoring and optimization. Firms like Jane Street, Optiver, or HRT tend toward collaborative or individual PnL models here.
+
+- **Medium-to-Long-Term Strategies** (weeks to years):  
+  Focus on statistical patterns, factor models, macro signals, or trend-following. More emphasis on robust backtesting, risk diversification, and portfolio construction. Research is deeper and slower; less frantic execution. Multi-strategy funds (e.g., Citadel pods or Two Sigma) may run both short- and long-horizon strategies in parallel for diversification.
+
+Overall structure is usually **flat and functional** rather than deeply hierarchical:
+- Core groups: Research → Development → Trading/Execution → Ops/Risk.
+- Some firms use a **pod structure** (small autonomous teams with their own capital allocation and PnL, common in multi-strat hedge funds).
+- Others are more centralized (one big fund with shared infrastructure).
+- "Intrapreneurial" setups exist where small researcher-trader-dev teams operate like mini-businesses.
+
+Many firms separate by **strategy type** (equity vs. futures vs. options) or frequency rather than strict long/short formation. Career paths can involve rotating or progressing from researcher/developer to trader/PM. Compensation is high across roles, often with base + large performance bonuses tied to firm or individual PnL.
+
+In summary, a quant trading company looks like a high-tech research lab crossed with a trading floor—data-obsessed, code-heavy, and constantly iterating to stay ahead of market changes. Success depends on talent, robust infrastructure, and avoiding common pitfalls like overfitting or crowded trades. Roles blend creativity (research), precision (execution), and engineering (dev), with daily work shifting between deep analysis, coding, monitoring, and collaboration.
